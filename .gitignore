@@ -1,0 +1,4 @@
+*.csv
+*.jsonl
+__pycache__/
+trials.json

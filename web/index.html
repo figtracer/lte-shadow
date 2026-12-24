@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LTE Shadow · Doorway monitor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="instrument.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M3 23V13m7 16V7m7 27V2m7 26V8m7 24V4m7 19V13" stroke="currentColor" stroke-width="4"/></svg>
+      LTE Shadow
+    </div>
+    <span class="subtitle">Doorway monitor</span>
+    <button id="demo" hidden>Use demo</button>
+    <button id="open"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 14v6h18v-6"/></svg>Open CSV</button>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+  </header>
+  <main>
+    <p id="error" role="alert" hidden></p>
+    <section class="display">
+      <div class="stage">
+        <canvas id="field" aria-label="Recent paired fade drawn as stacked contours. The newest sample is in front."></canvas>
+        <div class="readout">
+          <div class="label" id="source">Synthetic replay</div>
+          <div class="value"><span id="fade">—</span> <small>dB</small></div>
+          <div class="caption" id="state">Paired fade</div>
+        </div>
+        <div class="indicator" id="gate"><i></i><span id="status">Armed</span></div>
+        <div class="trial" id="trial"></div>
+        <div class="rate" id="rate"></div>
+      </div>
+      <div class="transport">
+        <button id="play" aria-label="Play">
+          <svg viewBox="0 0 24 24"><path id="icon" d="M6 3v18l15-9z"/></svg>
+        </button>
+        <button id="previous" title="Previous trial" aria-label="Previous trial"><svg viewBox="0 0 24 24"><path d="M6 4v16M19 5 9 12l10 7z"/></svg></button>
+        <button id="next" title="Next trial" aria-label="Next trial"><svg viewBox="0 0 24 24"><path d="M18 4v16M5 5l10 7-10 7z"/></svg></button>
+        <output id="time"></output>
+        <input id="seek" aria-label="Replay position" type="range" min="0" step="1" value="0">
+        <output id="length"></output>
+        <select id="speed" aria-label="Replay speed"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      </div>
+    </section>
+    <div class="bottom">
+      <section class="plot">
+        <div class="row"><h2>Signal fade</h2><span class="label">Last 8 s · dB</span></div>
+        <canvas id="chart" aria-label="Paired and door-only fade with a dashed threshold"></canvas>
+        <div class="legend"><span>Paired</span><span>Door only</span><span id="threshold"></span></div>
+      </section>
+      <section class="summary">
+        <div class="row"><h2 id="title">Trial results</h2><span class="label" id="scope">Full replay</span></div>
+        <table>
+          <thead><tr><th>Receiver</th><th id="a">Crossings</th><th id="b">False triggers</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+        <p id="note"></p>
+      </section>
+    </div>
+  </main>
+  <footer><span>Receive only</span><span>Relative PSS power</span><span>Silent output</span></footer>
+</body>
+</html>
