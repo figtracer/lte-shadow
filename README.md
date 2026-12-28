@@ -66,6 +66,8 @@ The demo adds shared drift, occasional common dips, independent noise and strong
 
 The rate comes from trace timestamps. These results test the software against its input model. They cannot establish radio throughput, accuracy in a room or the benefit of a reference in that room. Moving the reference, unrelated multipath or loss of lock during a fade can all hurt detection.
 
+[LTE Shadow with phase](PHASE.md) models what complex sync samples could add, such as the direction of a crossing. It is a model only.
+
 ## Measure a doorway
 
 Follow the [receiver and capture guide](hardware/README.md) to collect a trace. The guided run writes a separate JSON array of 20 crossings and 20 nearby passes. You can also supply independent annotations. Use ordered, non-overlapping windows in trace milliseconds, inclusive at the start and exclusive at the end. Each entry has this shape.
